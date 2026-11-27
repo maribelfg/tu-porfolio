@@ -1,0 +1,60 @@
+// Los textos que ve alguien de fuera: las frases y el repo, la voz de la marca y lo que no se sube.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const rd = (...p) => fs.readFileSync(path.join(root, ...p), 'utf8').replace(/\r\n/g, '\n');
+const REPO = 'https://github.com/CardanSchool/tu-porfolio';
+const FRASES = ['Haz mi porfolio siguiendo github.com/CardanSchool/tu-porfolio', 'Haz mi tarjeta de builder siguiendo github.com/CardanSchool/tu-porfolio'];
+const PUBLICOS = ['README.md', 'AGENTS.md', 'SECURITY.md', 'LICENSE', 'ejemplo/porfolio.html'];
+const publicos = () => Object.fromEntries(PUBLICOS.map((f) => [f, rd(...f.split('/'))]));
+
+function archivos(dir = root, rel = '') {
+  const ignorados = rd('.gitignore').split('\n').map((l) => l.trim().replace(/\/$/, '')).filter(Boolean);
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+    const r = rel ? `${rel}/${e.name}` : e.name;
+    if (e.name === '.git' || ignorados.includes(r) || ignorados.includes(e.name)) return [];
+    return e.isDirectory() ? archivos(path.join(dir, e.name), r) : [r];
+  });
+}
+
+test('las dos frases son las mismas en el README y en AGENTS.md, y los repos son los de la escuela', () => {
+  for (const f of FRASES) { assert.ok(rd('README.md').includes(f), `README: ${f}`); assert.ok(rd('AGENTS.md').includes(`«${f}»`), `AGENTS.md: ${f}`); }
+  const permitidos = [REPO, 'https://github.com/CardanSchool/builder-recap'];
+  for (const f of [...PUBLICOS, 'package.json']) for (const r of rd(...f.split('/')).match(/github\.com\/[\w.-]+\/[\w.-]+/g) || []) {
+    if (r === 'github.com/tu-usuario') continue;
+    assert.ok(permitidos.includes(`https://${r.replace(/\.git$/, '')}`), `${f}: ${r}`);
+  }
+  assert.equal(JSON.parse(rd('package.json')).repository.url, `git+${REPO}.git`);
+});
+
+test('lo interno no se sube, la licencia es MIT y el único código fuera de test/ es la comprobación a mano del QR', () => {
+  assert.ok(rd('.gitignore').split('\n').map((l) => l.trim()).includes('CLAUDE.md'));
+  assert.equal(JSON.parse(rd('package.json')).license, 'MIT');
+  assert.match(rd('LICENSE'), /^MIT License\n\nCopyright \(c\) 2026 Cardan School/);
+  assert.deepEqual(archivos().filter((f) => !f.startsWith('test/') && /\.(m?js|cjs|ts|sh|ps1|py|bat|cmd)$/.test(f)), ['herramientas/leer-qr.cjs']);
+  const pkg = JSON.parse(rd('package.json'));
+  assert.equal(pkg.dependencies, undefined); assert.equal(pkg.devDependencies, undefined);
+  assert.ok(rd('README.md').includes('jsqr@1.4.0') && rd('README.md').includes('node herramientas/leer-qr.cjs'), 'el README dice cómo repetir la comprobación');
+});
+
+test('las instrucciones no inventan, no publican solas y cuidan lo que sale', () => {
+  const a = rd('AGENTS.md').replace(/\s+/g, ' ');
+  for (const t of ['Nada inventado de sus proyectos', 'Nunca lo hagas más grande de lo que fue', 'fuente por fuente', 'Sin clientes ni su empresa',
+    'Ningún repositorio privado', 'Correo o teléfono, solo si los pide ella', 'Antes de publicar, la lista', 'Lo publica ella',
+    'confirmando antes de crear el repositorio y antes de subir', 'No publiques ni subas nada por tu cuenta', 'Una pregunta cada vez']) assert.ok(a.includes(t), `AGENTS.md: falta «${t}»`);
+});
+
+const VETADAS = /(?<![\p{L}])(fácil(es|mente)?|facilísim[oa]s?|trucos?|hacks?|secretos?|democratiz\p{L}*|disruptiv[oa]s?|revolucionari[oa]s?|atelier|oficios?)(?![\p{L}])/giu;
+test('ningún texto público usa las palabras vetadas por la marca', () => {
+  for (const [f, txt] of Object.entries(publicos())) { const m = txt.match(VETADAS); assert.equal(m, null, `${f}: ${m && [...new Set(m)].join(', ')}`); }
+});
+
+const NO_SE_NOMBRAN = ['Y2FyZGFuIGhvdXNl', 'Zm91bmRpbmdwcm9kdWN0ZW5naW5lZXI='].map((b) => Buffer.from(b, 'base64').toString());
+test('se ve de quién es: Cardan School y su web, y ninguna otra marca ni dominio antiguo', () => {
+  assert.ok(rd('README.md').includes('www.cardanschool.com') && rd('README.md').includes('YOUR AI-NATIVE SCHOOL'));
+  for (const [f, txt] of Object.entries(publicos())) for (const n of NO_SE_NOMBRAN) assert.ok(!txt.toLowerCase().includes(n), `${f}: nombra algo que la marca no nombra`);
+});

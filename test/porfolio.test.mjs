@@ -1,0 +1,48 @@
+// El ejemplo cumple el contrato de AGENTS.md (paso 4): un archivo sin red, sus datos en un bloque al principio,
+// texto como texto, solo enlaces http(s) y el pie tal cual.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+const rd = (...p) => fs.readFileSync(path.join(root, ...p), 'utf8').replace(/\r\n/g, '\n');
+const html = rd('ejemplo', 'porfolio.html');
+const script = html.slice(html.indexOf('<script>') + 8, html.lastIndexOf('</script>'));
+const PIE = 'Hecho con Tu porfolio · Cardan School · <a href="https://www.cardanschool.com/es">www.cardanschool.com</a>';
+const datos = () => { const i = script.indexOf('const PORFOLIO = {'), j = script.indexOf('\n};', i) + 3; return new Function(`${script.slice(i, j)}\nreturn PORFOLIO;`)(); };
+
+test('un solo archivo que no carga nada', () => {
+  assert.ok(/<!doctype html>/i.test(html) && html.includes('name="viewport"'));
+  assert.doesNotMatch(html, /<(link|img|iframe|video|audio)\b|\ssrc=/i, 'no carga nada');
+  const css = html.slice(html.indexOf('<style>'), html.indexOf('</style>'));
+  assert.doesNotMatch(css, /@import|url\(/i, 'el CSS no carga nada');
+  assert.doesNotMatch(script, /fetch\(|XMLHttpRequest|WebSocket|sendBeacon|innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(/, 'sin red y texto como texto');
+});
+
+test('los únicos enlaces son el del pie y los de la persona (en el ejemplo, una dirección de muestra)', () => {
+  const urls = [...new Set(html.match(/https?:\/\/[^\s"'<>)`]+/g) || [])].filter((u) => !u.startsWith('https://github.com/tu-usuario'));
+  assert.deepEqual(urls.sort(), ['https://example.com/', 'https://www.cardanschool.com/es'].sort());
+  assert.ok(html.includes(PIE), 'el pie de la página, tal cual');
+  assert.ok(script.includes("'Hecho con Tu porfolio · Cardan School · www.cardanschool.com'"), 'el pie de la tarjeta, tal cual');
+});
+
+test('sus datos van en el bloque PORFOLIO, al principio del script, con todos sus campos', () => {
+  assert.ok(script.trimStart().startsWith('// ---') && script.indexOf('const PORFOLIO = {') < 600);
+  const p = datos();
+  for (const k of ['nombre', 'titular', 'busco', 'web', 'enlaces', 'proyectos', 'recap']) assert.ok(k in p, `falta ${k}`);
+  assert.ok(p.proyectos.length >= 2 && p.proyectos.length <= 6);
+  for (const pr of p.proyectos) for (const k of ['titulo', 'anio', 'problema', 'hice', 'resultado', 'enlace']) assert.ok(k in pr, `${pr.titulo}: falta ${k}`);
+  assert.ok(['Explorando', 'Construyendo', 'Orquestando', 'AI-native'].includes(p.recap.nivel), 'nivel de Builder Recap con su nombre real');
+  assert.ok(p.web.length <= 213, 'la dirección cabe en el QR');
+});
+
+test('los resultados con número dicen de dónde salen', () => {
+  for (const pr of datos().proyectos) if (/\d/.test(pr.resultado)) assert.match(pr.resultado, /medido|probaron|según|lo usan|personas/i, `${pr.titulo}: «${pr.resultado}»`);
+});
+
+test('los enlaces que pinta la página se filtran: solo http(s)', () => {
+  assert.match(script, /const seguro = \(u\) => \/\^https\?:\\\/\\\/\/i\.test/);
+  for (const uso of script.match(/\.href = [^;]+/g)) assert.match(uso, /\.href = (e\.url|p\.enlace|URL\.createObjectURL)/, `href sin filtrar: ${uso}`);
+});

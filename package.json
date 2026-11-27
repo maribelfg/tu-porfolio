@@ -1,0 +1,17 @@
+{
+  "name": "tu-porfolio",
+  "version": "0.1.0",
+  "description": "Tu porfolio y tu tarjeta de builder con QR, hechos con tu asistente de IA en un solo archivo HTML que publicas gratis.",
+  "license": "MIT",
+  "author": "Cardan School",
+  "homepage": "https://github.com/CardanSchool/tu-porfolio#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/CardanSchool/tu-porfolio.git"
+  },
+  "keywords": ["portfolio", "porfolio", "qr-code", "ai-agents", "agents-md", "claude-code", "single-file", "no-dependencies"],
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test" }
+}
