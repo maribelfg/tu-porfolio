@@ -25,9 +25,9 @@
   .proyecto dl { margin: 0; display: grid; grid-template-columns: 9em 1fr; gap: 6px 16px; }
   .proyecto dt { color: var(--suave); font-size: 14px; letter-spacing: .04em; padding-top: 2px; }
   .proyecto dd { margin: 0; }
-  .cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
-  .cifra { background: var(--tarjeta); border: 1px solid var(--raya); border-radius: 6px; padding: 16px; }
-  .cifra b { display: block; font: 700 32px/1.1 Georgia, serif; color: var(--color); }
+  .cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 12px; }
+  .cifra { min-width: 0; background: var(--tarjeta); border: 1px solid var(--raya); border-radius: 6px; padding: 16px; }
+  .cifra b { display: block; font: 700 clamp(24px, 6vw, 32px)/1.1 Georgia, serif; color: var(--color); overflow-wrap: anywhere; }
   .nota { color: var(--suave); font-size: 14px; }
   .tarjeta-bloque { margin: 40px 0; }
   button { font: 700 15px/1 system-ui, sans-serif; padding: 14px 20px; border: 0; border-radius: 6px; background: var(--color); color: white; cursor: pointer; }
