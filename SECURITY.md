@@ -4,7 +4,8 @@ Si encuentras un fallo de seguridad, **no abras un issue público**. Usa «Repor
 Security de este repositorio: el informe nos llega solo a nosotros.
 
 Esta herramienta son instrucciones (`AGENTS.md`) que sigue el asistente de cada persona, y un porfolio de ejemplo.
-Lo que prometen, y que está escrito como tests:
+El código de `src/` solo monta la página de `docs/`, que no guarda ni envía nada. Lo que prometen, y que está escrito
+como tests:
 
 - El porfolio es un solo archivo que no carga nada de internet; el código QR lo genera el propio archivo.
 - Lo que escribe la persona se pinta siempre como texto, nunca como HTML, y los enlaces solo pueden ser `http` o

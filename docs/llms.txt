@@ -1,0 +1,72 @@
+# Tu porfolio
+
+> Tu porfolio es una herramienta de código abierto (MIT) de Cardan School para enseñar lo que una persona ha construido con IA, con el asistente que ya usa (Claude, ChatGPT, Gemini o un agente en su ordenador). El asistente pregunta, de una en una, cómo quiere aparecer, qué busca en 2027, sus proyectos y sus enlaces, y escribe un solo archivo, `porfolio.html`, que se abre con doble clic y no carga nada de internet: quién es, qué busca y de dos a seis proyectos, cada uno con el problema, qué hizo y el resultado. La persona lo publica en GitHub Pages y descarga su tarjeta de builder, una imagen con un código QR que lleva a su página. En español.
+
+Para pedírselo a un asistente basta con una frase: «Haz mi porfolio siguiendo github.com/CardanSchool/tu-porfolio». Para hacer solo la tarjeta: «Haz mi tarjeta de builder siguiendo github.com/CardanSchool/tu-porfolio».
+
+## Uso
+
+- [Instrucciones para agentes](https://github.com/CardanSchool/tu-porfolio/blob/main/AGENTS.md): lo que hace un asistente cuando le pegan una de las frases, y el contrato del archivo.
+- [README](https://github.com/CardanSchool/tu-porfolio/blob/main/README.md): cómo funciona, lo que cumple y preguntas frecuentes.
+- [Porfolio de ejemplo](https://cardanschool.github.io/tu-porfolio/ejemplo.html): el archivo de referencia, con datos inventados, para verlo en el navegador. Su código: [ejemplo/porfolio.html](https://github.com/CardanSchool/tu-porfolio/blob/main/ejemplo/porfolio.html).
+- [La página](https://cardanschool.github.io/tu-porfolio/): qué es, las frases para copiar y el ejemplo para probar.
+
+## Datos clave
+
+- Lo que puede leer antes de preguntar, solo con permiso y fuente por fuente: sus repositorios (solo el nombre, el README y la fecha), su CV o perfil exportado y las cifras de su Builder Recap.
+- Las preguntas, de una en una: cómo quiere aparecer (nombre y una frase), qué busca en 2027, sus proyectos (entre dos y seis) y sus enlaces.
+- Nada inventado ni engordado: un resultado con número dice de dónde sale; si no hay número, se cuenta sin él.
+- Sin clientes ni su empresa salvo que sean públicos y lo pida; ningún repositorio privado. Correo o teléfono, solo si los pide, avisando de que la página es pública.
+- Antes de publicar, el asistente enseña la lista de todo lo que va a salir en la página. Lo publica la persona, paso a paso, en un repositorio público `<su-usuario>.github.io`; el asistente solo si se lo pide, confirmando antes de crear el repositorio y antes de subir.
+- La tarjeta de builder mide 1080 × 1350 px: nombre, frase, lo que busca y un código QR (hasta 213 caracteres) a su página. El QR lo genera el propio archivo, sin internet.
+- Lo que escribe la persona se pinta como texto, nunca como HTML; los enlaces, solo http o https. No hay nada que instalar.
+- Tu porfolio es el día 6 del calendario de adviento 2026 de Cardan School, que publica una herramienta nueva cada día del 1 al 25 de diciembre de 2026: [www.cardanschool.com/adviento](https://www.cardanschool.com/adviento).
+- Licencia: MIT (github.com/CardanSchool/tu-porfolio). Las tipografías de la página (Inter, Source Serif 4 y Space Mono) tienen la suya, SIL Open Font License 1.1.
+
+## Preguntas frecuentes
+
+### ¿Qué es Tu porfolio?
+
+Una herramienta abierta de Cardan School para enseñar lo que has construido con IA. Con tu asistente haces un solo archivo, porfolio.html: quién eres, qué buscas en 2027 y tus proyectos, cada uno con el problema, qué hiciste y el resultado. Lo publicas en GitHub Pages y lleva tu tarjeta de builder, una imagen para compartir con un código QR que lleva a tu página.
+
+### ¿Con qué asistentes funciona?
+
+Con el que ya uses: Claude, ChatGPT, Gemini o un agente que trabaje en tu ordenador. Le pegas la frase «Haz mi porfolio siguiendo github.com/CardanSchool/tu-porfolio». Si puede escribir archivos, lo guarda en una carpeta mi-porfolio; si es un chat, te da el archivo o, si no puede, el archivo entero para copiar y cómo guardarlo.
+
+### ¿Qué me pregunta?
+
+Pocas cosas, de una en una: cómo quieres aparecer (tu nombre y una frase de quién eres; si no la tienes, te propone tres a partir de tus proyectos), qué buscas en 2027, tus proyectos (entre dos y seis) y tus enlaces. Antes, si le dejas, puede leer tus repositorios (solo el nombre, el README y la fecha), tu CV o tu Builder Recap, fuente por fuente.
+
+### ¿Y si solo quiero la tarjeta?
+
+Pega «Haz mi tarjeta de builder siguiendo github.com/CardanSchool/tu-porfolio». Si ya tienes tu porfolio.html, sale de ahí sin preguntar nada. Si no, te pregunta cómo quieres aparecer, tu frase, qué buscas en 2027 y a dónde lleva el QR, y te hace el mismo archivo sin proyectos. La tarjeta es una imagen de 1080 × 1350 con tu nombre, tu frase, lo que buscas y el QR.
+
+### ¿Puede inventar o engordar mis resultados?
+
+No. Cada problema, cada cosa que hiciste y cada resultado salen de lo que le cuentas o de lo que le dejas leer. Un resultado con número dice de dónde sale («medido durante seis semanas»); si no hay número, se cuenta sin él. Si le pides que ponga una cifra que no tienes, no la pone.
+
+### ¿Qué sale en internet?
+
+Solo lo que confirmes. Antes de publicar, tu asistente te enseña en una lista todo lo que va a salir en la página: tu nombre y tu frase, los títulos de los proyectos, cada cifra, cada contacto y cada enlace. Sin clientes ni tu empresa salvo que sean públicos y lo pidas, y ningún repositorio privado. Correo o teléfono, solo si los pides: la página es pública y la encuentran los buscadores.
+
+### ¿Quién lo publica?
+
+Tú. Tu asistente te da los pasos, de uno en uno: una cuenta en github.com, un repositorio público llamado <tu-usuario>.github.io, subir el archivo como index.html y activar Pages. Solo si le pides que lo haga y puede, lo hace, confirmando antes de crear el repositorio y antes de subir. Después, escanea el QR de tu tarjeta con el móvil antes de compartirla.
+
+### ¿Cuánto cuesta?
+
+Nada. Es de código abierto, con licencia MIT, y no hay nada que instalar: funciona con el asistente que ya tienes. Publicar una página pública en GitHub Pages tampoco cuesta nada.
+
+## In English
+
+Tu porfolio is an open-source (MIT) tool by Cardan School that helps you build, with the AI assistant you already have (Claude, ChatGPT, Gemini or an agent on your computer), a one-page portfolio of what you've built with AI: who you are, what you're looking for in 2027 and your projects, each with the problem, what you did and the result. It is a single HTML file that works offline; you publish it yourself on GitHub Pages and download a builder card with a QR code to your page. Nothing is made up or inflated. To use it, tell your assistant: "Haz mi porfolio siguiendo github.com/CardanSchool/tu-porfolio". For now the instructions and the page are in Spanish.
+
+## Más herramientas de Cardan School
+
+- [Builder Recap](https://github.com/CardanSchool/builder-recap): tu año construyendo con IA, en tarjetas para compartir. Sus cifras del año pueden ir en el porfolio, con su origen.
+- [Platón](https://github.com/CardanSchool/platon): tu prioridad del trimestre, revisada cada viernes con tu asistente de IA.
+- [Calendario de adviento de Cardan School](https://www.cardanschool.com/adviento): cada día, una herramienta nueva en www.cardanschool.com/adviento. Tu porfolio es el día 6.
+
+## Quién lo hace
+
+- [Cardan School](https://www.cardanschool.com/es): YOUR AI-NATIVE SCHOOL. Enseña a construir y lanzar tu propio producto con Claude Code y agentes de IA, de la idea a producción.

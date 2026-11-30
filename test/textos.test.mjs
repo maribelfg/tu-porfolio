@@ -9,8 +9,11 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const rd = (...p) => fs.readFileSync(path.join(root, ...p), 'utf8').replace(/\r\n/g, '\n');
 const REPO = 'https://github.com/CardanSchool/tu-porfolio';
 const FRASES = ['Haz mi porfolio siguiendo github.com/CardanSchool/tu-porfolio', 'Haz mi tarjeta de builder siguiendo github.com/CardanSchool/tu-porfolio'];
-const PUBLICOS = ['README.md', 'AGENTS.md', 'SECURITY.md', 'LICENSE', 'ejemplo/porfolio.html'];
-const publicos = () => Object.fromEntries(PUBLICOS.map((f) => [f, rd(...f.split('/'))]));
+const PUBLICOS = ['README.md', 'AGENTS.md', 'SECURITY.md', 'LICENSE', 'ejemplo/porfolio.html', 'docs/llms.txt', 'docs/index.html',
+  'src/app/shell.html', 'src/app/pagina.js', 'src/og-image.mjs'];
+// De la página se mira el texto: las tipografías y los logos van dentro en base64 y no son palabras.
+const sinDatos = (txt) => txt.replace(/data:[\w/+.-]+;base64,[A-Za-z0-9+/=]+/g, '');
+const publicos = () => Object.fromEntries(PUBLICOS.map((f) => [f, sinDatos(rd(...f.split('/')))]));
 
 function archivos(dir = root, rel = '') {
   const ignorados = rd('.gitignore').split('\n').map((l) => l.trim().replace(/\/$/, '')).filter(Boolean);
@@ -23,19 +26,23 @@ function archivos(dir = root, rel = '') {
 
 test('las dos frases son las mismas en el README y en AGENTS.md, y los repos son los de la escuela', () => {
   for (const f of FRASES) { assert.ok(rd('README.md').includes(f), `README: ${f}`); assert.ok(rd('AGENTS.md').includes(`«${f}»`), `AGENTS.md: ${f}`); }
-  const permitidos = [REPO, 'https://github.com/CardanSchool/builder-recap'];
-  for (const f of [...PUBLICOS, 'package.json']) for (const r of rd(...f.split('/')).match(/github\.com\/[\w.-]+\/[\w.-]+/g) || []) {
+  // Solo repos que ya son públicos: Builder Recap (sus cifras van en el porfolio) y Platón («Más herramientas»).
+  const permitidos = [REPO, 'https://github.com/CardanSchool/builder-recap', 'https://github.com/CardanSchool/platon'];
+  for (const f of [...PUBLICOS, 'package.json']) for (const r of sinDatos(rd(...f.split('/'))).match(/github\.com\/[\w.-]+\/[\w.-]+/g) || []) {
     if (r === 'github.com/tu-usuario') continue;
     assert.ok(permitidos.includes(`https://${r.replace(/\.git$/, '')}`), `${f}: ${r}`);
   }
   assert.equal(JSON.parse(rd('package.json')).repository.url, `git+${REPO}.git`);
 });
 
-test('lo interno no se sube, la licencia es MIT y el único código fuera de test/ es la comprobación a mano del QR', () => {
+test('lo interno no se sube, la licencia es MIT y el único código es el que monta la página (src/), los tests y la comprobación a mano del QR', () => {
   assert.ok(rd('.gitignore').split('\n').map((l) => l.trim()).includes('CLAUDE.md'));
   assert.equal(JSON.parse(rd('package.json')).license, 'MIT');
   assert.match(rd('LICENSE'), /^MIT License\n\nCopyright \(c\) 2026 Cardan School/);
-  assert.deepEqual(archivos().filter((f) => !f.startsWith('test/') && /\.(m?js|cjs|ts|sh|ps1|py|bat|cmd)$/.test(f)), ['herramientas/leer-qr.cjs']);
+  // Nada se ejecuta en el equipo de quien usa la herramienta: ni órdenes ni scripts fuera de src/, test/ y la comprobación del QR.
+  assert.deepEqual(archivos().filter((f) => !/^(test|src)\//.test(f) && /\.(m?js|cjs|ts|sh|ps1|py|bat|cmd)$/.test(f)), ['herramientas/leer-qr.cjs']);
+  assert.ok(!archivos().some((f) => f.startsWith('.github/workflows/')), 'los tests se pasan en local, no en GitHub');
+  assert.doesNotMatch(rd('AGENTS.md'), /\bnpm |\bnode |src\/|docs\//, 'las instrucciones no mandan ejecutar nada del repo');
   const pkg = JSON.parse(rd('package.json'));
   assert.equal(pkg.dependencies, undefined); assert.equal(pkg.devDependencies, undefined);
   assert.ok(rd('README.md').includes('jsqr@1.4.0') && rd('README.md').includes('node herramientas/leer-qr.cjs'), 'el README dice cómo repetir la comprobación');

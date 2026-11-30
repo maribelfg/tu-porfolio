@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><!--TITULO--></title>
+<meta name="description" content="<!--DESCRIPCION-->">
+<link rel="canonical" href="<!--PAGINA-->">
+<meta property="og:type" content="website">
+<meta property="og:title" content="<!--TITULO-->">
+<meta property="og:description" content="<!--DESCRIPCION-->">
+<meta property="og:url" content="<!--PAGINA-->">
+<meta property="og:site_name" content="Cardan School">
+<meta property="og:locale" content="es_ES">
+<meta property="og:image" content="<!--OG_IMAGEN-->">
+<meta property="og:image:width" content="<!--OG_ANCHO-->">
+<meta property="og:image:height" content="<!--OG_ALTO-->">
+<meta property="og:image:alt" content="<!--OG_ALT-->">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="<!--OG_IMAGEN-->">
+<!--JSONLD-->
+<link rel="icon" href="<!--FAVICON-->">
+<style>
+/*FONTS*/
+/*CSS*/
+</style>
+</head>
+<body>
+<div class="fondo" aria-hidden="true"><img class="gimbal" src="<!--GIMBAL-->" alt=""></div>
+<header class="cabecera">
+  <a href="<!--WEB_ES-->" class="marca"><img src="<!--LOCKUP-->" alt="Cardan School · Your AI-native school" width="186" height="25"></a>
+  <a href="<!--WEB_ES-->" class="web">www.cardanschool.com</a>
+</header>
+<main>
+  <section class="intro">
+    <p class="antetitulo">Tu porfolio · Una página</p>
+    <h1>Lo que has construido con IA, <em>en una página</em></h1>
+    <p>Haz con tu asistente de IA tu porfolio: quién eres, qué buscas en 2027 y tus proyectos, cada uno con el
+      problema, qué hiciste y el resultado. Es un solo archivo que publicas en GitHub Pages, y lleva tu tarjeta de
+      builder: una imagen para compartir con un código QR que lleva a tu página.</p>
+  </section>
+
+  <section id="frase" class="bloque">
+    <h2>Las frases</h2>
+    <p>Pega una en el asistente de IA que ya usas: Claude, ChatGPT, Gemini o un agente en tu ordenador.</p>
+    <div class="frase">
+      <p class="frase-rotulo">Tu porfolio, con tu tarjeta</p>
+      <code id="frase-empezar"><!--FRASE--></code>
+      <button type="button" class="principal" data-copiar="frase-empezar">Copiar</button>
+    </div>
+    <div class="frase">
+      <p class="frase-rotulo">Solo la tarjeta</p>
+      <code id="frase-tarjeta"><!--FRASE_TARJETA--></code>
+      <button type="button" data-copiar="frase-tarjeta">Copiar</button>
+    </div>
+    <p class="nota">Las instrucciones que sigue tu asistente están en abierto: <a href="<!--REPO-->"><!--REPO_CORTO--></a>.</p>
+  </section>
+
+  <section id="que-sale" class="bloque">
+    <h2>Qué sale</h2>
+    <p>Un archivo, <code>porfolio.html</code>, que se abre con doble clic y no carga nada de internet. Lo publicas tú,
+      y antes tu asistente te enseña la lista de todo lo que va a salir.</p>
+    <ul class="formatos dos">
+      <li><strong>Tu página</strong><span>Quién eres, qué buscas en 2027 y de dos a seis proyectos</span></li>
+      <li><strong>Tu tarjeta de builder</strong><span><!--T_TARJETA-->, con código QR a tu página</span></li>
+    </ul>
+  </section>
+
+  <section id="pruebalo" class="bloque">
+    <h2>Pruébalo</h2>
+    <p>Este es el porfolio de ejemplo, con datos inventados: el mismo archivo que te da tu asistente, con tus
+      proyectos en lugar de estos. Abajo, «Descargar mi tarjeta» baja la imagen para compartir.</p>
+    <iframe class="ejemplo" src="<!--EJEMPLO-->" title="Porfolio de ejemplo, con datos inventados"></iframe>
+    <p class="nota"><a href="<!--EJEMPLO-->">Ábrelo a pantalla completa</a>: así se ve publicado, también en el móvil.</p>
+  </section>
+
+  <section id="preguntas" class="bloque">
+    <h2>Preguntas frecuentes</h2>
+<!--PREGUNTAS-->
+  </section>
+
+  <p class="privacidad">Esta página no guarda ni envía nada.</p>
+</main>
+<footer class="pie">
+  <p>Hecho con Tu porfolio · Cardan School · <a href="<!--WEB_ES-->">www.cardanschool.com</a></p>
+  <p><a href="<!--REPO-->">Código abierto, licencia MIT</a></p>
+  <p class="adviento" id="adviento"><a href="<!--ADVIENTO-->"><!--ADVIENTO_DESPUES--></a>.</p>
+</footer>
+<!--SCRIPTS-->
+</body>
+</html>
