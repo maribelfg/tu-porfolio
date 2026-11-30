@@ -9,7 +9,7 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const rd = (...p) => fs.readFileSync(path.join(root, ...p), 'utf8').replace(/\r\n/g, '\n');
 const REPO = 'https://github.com/CardanSchool/tu-porfolio';
 const FRASES = ['Haz mi porfolio siguiendo github.com/CardanSchool/tu-porfolio', 'Haz mi tarjeta de builder siguiendo github.com/CardanSchool/tu-porfolio'];
-const PUBLICOS = ['README.md', 'AGENTS.md', 'SECURITY.md', 'LICENSE', 'ejemplo/porfolio.html', 'docs/llms.txt', 'docs/index.html',
+const PUBLICOS = ['README.md', 'AGENTS.md', 'SECURITY.md', 'CONTRIBUTING.md', 'LICENSE', 'ejemplo/porfolio.html', 'docs/llms.txt', 'docs/index.html',
   'src/app/shell.html', 'src/app/pagina.js', 'src/og-image.mjs'];
 // De la página se mira el texto: las tipografías y los logos van dentro en base64 y no son palabras.
 const sinDatos = (txt) => txt.replace(/data:[\w/+.-]+;base64,[A-Za-z0-9+/=]+/g, '');
@@ -53,6 +53,36 @@ test('las instrucciones no inventan, no publican solas y cuidan lo que sale', ()
   for (const t of ['Nada inventado de sus proyectos', 'Nunca lo hagas más grande de lo que fue', 'fuente por fuente', 'Sin clientes ni su empresa',
     'Ningún repositorio privado', 'Correo o teléfono, solo si los pide ella', 'Antes de publicar, la lista', 'Lo publica ella',
     'confirmando antes de crear el repositorio y antes de subir', 'No publiques ni subas nada por tu cuenta', 'Una pregunta cada vez']) assert.ok(a.includes(t), `AGENTS.md: falta «${t}»`);
+});
+
+// «Mejóralo tú» (encargo del supervisor, 30/11): al final del uso, una sola pregunta para proponer una mejora, antes de
+// la línea del calendario; y una sección para cuando dice que sí o pega la frase de entrada.
+const PREGUNTA_MEJORA = 'Tu porfolio es de código abierto. Si al usarlo has echado algo en falta, puedo ayudarte a proponer el cambio ' +
+  'en GitHub: lo preparo contigo, te enseño exactamente qué se envía y no mando nada sin tu OK. Necesitas una cuenta de GitHub. ' +
+  '¿Quieres hacerlo o lo dejamos aquí?';
+test('al terminar, una pregunta para proponer una mejora, antes de la línea del calendario, y su sección', () => {
+  const a = rd('AGENTS.md').replace(/\n> /g, '\n').replace(/\s+/g, ' ');
+  const final = a.slice(a.indexOf('### 2.5 La tarjeta'), a.indexOf('## 3. Solo la tarjeta'));
+  const pregunta = final.indexOf(PREGUNTA_MEJORA);
+  assert.ok(pregunta > 0, 'la pregunta, tal cual, en el último mensaje (2.5, que también cierra «Solo la tarjeta»)');
+  assert.equal(a.split(PREGUNTA_MEJORA).length, 2, 'una sola vez');
+  assert.ok(pregunta < final.indexOf('Hasta el 25 de diciembre de 2026'), 'antes de la línea del calendario');
+  assert.ok(final.includes('Si dice que no, no vuelvas a sacarlo.'));
+  assert.ok(a.indexOf('«Quiero proponer una mejora a Tu porfolio»') < a.indexOf('## 1. Lo que vale siempre'), 'la frase de entrada, arriba');
+  assert.ok(rd('AGENTS.md').split('\n## ').pop().startsWith('Proponer una mejora'), 'es la última sección');
+  const seccion = a.slice(a.indexOf('## Proponer una mejora'));
+  for (const t of ['Qué quiere cambiar, en una frase', '*fork*', '*pull request*', 'Antes de guardarlo, se lo enseñas entero',
+    'Nunca pidas ni guardes claves, contraseñas ni tokens', 'Nada de su porfolio sale en la propuesta', 'nunca en `mi-porfolio`',
+    'Si no puedes ejecutar nada', 'no lo vuelvas a sacar', 'CONTRIBUTING.md']) assert.ok(seccion.includes(t), `«Proponer una mejora»: falta «${t}»`);
+  assert.equal(a.split('curso «Git, GitHub y Second Brain»').length, 2, 'el curso, una sola vez');
+  assert.ok(a.includes('La única excepción es la copia de este repo para proponer una mejora') && a.includes('no le pidas que lo instale'));
+});
+
+test('CONTRIBUTING.md dice qué se acepta, qué no y quién lo revisa', () => {
+  const c = rd('CONTRIBUTING.md').replace(/\s+/g, ' ');
+  for (const t of ['## Qué se acepta', 'Arreglos', 'Textos más claros', 'Casos que faltan', '## Qué no', 'Dependencias',
+    'Nada de tu porfolio', 'Lo revisa el equipo de Cardan School', '«Quiero proponer una mejora a Tu porfolio»']) assert.ok(c.includes(t), `CONTRIBUTING.md: falta «${t}»`);
+  assert.ok(rd('README.md').includes('[`CONTRIBUTING.md`](CONTRIBUTING.md)'));
 });
 
 const VETADAS = /(?<![\p{L}])(fácil(es|mente)?|facilísim[oa]s?|trucos?|hacks?|secretos?|democratiz\p{L}*|disruptiv[oa]s?|revolucionari[oa]s?|atelier|oficios?)(?![\p{L}])/giu;

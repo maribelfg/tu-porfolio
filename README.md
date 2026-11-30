@@ -125,6 +125,9 @@ node herramientas/leer-qr.cjs <carpeta-temporal>
 
 Tiene que decir «Leídos bien: 22 de 22».
 
+Para proponer una mejora, pégale a tu asistente «Quiero proponer una mejora a Tu porfolio» y te acompaña paso a paso.
+Qué se acepta, en [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
 ## Licencia
 
 Código con licencia [MIT](LICENSE). Hecho por
