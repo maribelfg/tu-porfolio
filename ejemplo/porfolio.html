@@ -26,8 +26,10 @@
   .proyecto dt { color: var(--suave); font-size: 14px; letter-spacing: .04em; padding-top: 2px; }
   .proyecto dd { margin: 0; }
   .cifras { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 12px; }
-  .cifra { min-width: 0; background: var(--tarjeta); border: 1px solid var(--raya); border-radius: 6px; padding: 16px; }
-  .cifra b { display: block; font: 700 clamp(24px, 6vw, 32px)/1.1 Georgia, serif; color: var(--color); overflow-wrap: anywhere; }
+  .cifra { min-width: 0; container-type: inline-size; background: var(--tarjeta); border: 1px solid var(--raya); border-radius: 6px; padding: 16px; }
+  /* La cifra cabe entera en su casilla: la letra baja según sus letras (--letras) y el ancho de la casilla (cqi). Si el
+     navegador no entiende cqi, se queda el tamaño de la primera línea, y overflow-wrap evita que ensanche la página. */
+  .cifra b { display: block; font: 700 clamp(24px, 6vw, 32px)/1.1 Georgia, serif; font-size: clamp(14px, calc(100cqi / (var(--letras, 6) * 0.62)), clamp(24px, 6vw, 32px)); color: var(--color); overflow-wrap: anywhere; }
   .nota { color: var(--suave); font-size: 14px; }
   .tarjeta-bloque { margin: 40px 0; }
   button { font: 700 15px/1 system-ui, sans-serif; padding: 14px 20px; border: 0; border-radius: 6px; background: var(--color); color: white; cursor: pointer; }
@@ -246,7 +248,10 @@ if (PORFOLIO.recap) {
   for (const [valor, rotulo] of [[r.dias, 'días construyendo'], [r.proyectos, 'proyectos'], [r.commits, 'commits'], [r.nivel, 'nivel']]) {
     if (valor === undefined || valor === null || valor === '') continue;
     const c = crear('div'); c.className = 'cifra';
-    c.append(crear('b', typeof valor === 'number' ? valor.toLocaleString('es-ES') : valor), crear('span', rotulo));
+    const texto = typeof valor === 'number' ? valor.toLocaleString('es-ES') : String(valor);
+    // La letra de la cifra se ajusta a su casilla según cuántas letras tiene, para que una palabra no se parta.
+    const b = crear('b', texto); b.style.setProperty('--letras', texto.length);
+    c.append(b, crear('span', rotulo));
     $('cifras').append(c);
   }
   $('recap-nota').textContent = 'Según mi Builder Recap de 2026, que cuenta mis sesiones de Claude Code y mis commits.';
