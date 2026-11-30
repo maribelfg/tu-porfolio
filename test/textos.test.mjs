@@ -95,3 +95,14 @@ test('se ve de quién es: Cardan School y su web, y ninguna otra marca ni domini
   assert.ok(rd('README.md').includes('www.cardanschool.com') && rd('README.md').includes('YOUR AI-NATIVE SCHOOL'));
   for (const [f, txt] of Object.entries(publicos())) for (const n of NO_SE_NOMBRAN) assert.ok(!txt.toLowerCase().includes(n), `${f}: nombra algo que la marca no nombra`);
 });
+
+// Segundo añadido (encargo del supervisor, 30/11): el commit lleva su nombre y su correo de git a un repo público; la
+// copia, en una carpeta temporal; las pruebas, con su OK; y sin Node, la propuesta lo dice.
+test('su nombre y su correo: se los enseña antes y le ofrece el correo privado de GitHub', () => {
+  const a = rd('AGENTS.md').replace(/\s+/g, ' '), s = a.slice(a.indexOf('## Proponer una mejora'));
+  for (const t of ['**Su nombre y su correo viajan en el commit.**', 'Antes de guardar el cambio, enséñaselos',
+    'su correo privado de GitHub, el que acaba en `users.noreply.github.com`', 'Keep my email addresses private',
+    'en una carpeta temporal nueva', 'Antes de pasar las pruebas del repo, avisa y pide su OK',
+    'Si no tiene Node, no lo instales: la propuesta dice que no se pasaron las pruebas']) assert.ok(s.includes(t), `«Proponer una mejora»: falta «${t}»`);
+  assert.ok(s.indexOf('**Su nombre y su correo viajan en el commit.**') < s.indexOf('3. **Nada de'), 'antes de enviar nada');
+});

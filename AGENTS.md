@@ -157,7 +157,7 @@ porfolio». Lo que cuenta `CONTRIBUTING.md` de este repo es lo que se acepta.
 2. **Cuatro pasos, y en cada uno dices qué hace:**
    1. Una copia del repo en su cuenta (*fork*): es suya y en ella puede cambiar lo que quiera sin tocar el original.
    2. Una rama en esa copia, con un nombre que diga el cambio: así el cambio queda aparte.
-   3. El cambio, en una carpeta nueva con la copia del repo, nunca en `mi-porfolio` ni en el repositorio de su
+   3. El cambio, en una carpeta temporal nueva con la copia del repo, nunca en `mi-porfolio` ni en el repositorio de su
       página. **Antes de guardarlo, se lo enseñas entero** y espera su sí.
    4. La propuesta (*pull request*): pide a Cardan School que lo incorpore. El título y el texto los escribís juntos
       (qué cambia y por qué) y se lo enseñas antes de enviarla.
@@ -165,6 +165,14 @@ porfolio». Lo que cuenta `CONTRIBUTING.md` de este repo es lo que se acepta.
    Si tiene `gh` instalado y con su sesión iniciada, puedes hacerlo con `gh`, pidiendo su OK antes de cada orden
    que envíe algo a GitHub. Si no, le das los pasos en la web de GitHub, uno cada vez. **Nunca pidas ni guardes
    claves, contraseñas ni tokens**: si hace falta iniciar sesión, la inicia la persona.
+
+   **Su nombre y su correo viajan en el commit.** Cada commit lleva el nombre y el correo de su configuración de git
+   (pueden ser los reales o los del trabajo) a un repo público. Antes de guardar el cambio, enséñaselos y, si no
+   quiere que se vean, pon solo en esa copia su correo privado de GitHub, el que acaba en
+   `users.noreply.github.com` (está en github.com › Settings › Emails). Por la web, GitHub usa ese correo privado si
+   tiene marcado «Keep my email addresses private» en esos mismos ajustes. Antes de pasar las pruebas del repo, avisa
+   y pide su OK: ejecutan código de la herramienta en su equipo. Si no tiene Node, no lo instales: la propuesta dice
+   que no se pasaron las pruebas.
 3. **Nada de su porfolio sale en la propuesta.** Ni sus proyectos, ni sus cifras, ni sus clientes, ni sus enlaces, ni
    lo que te haya contado: si el cambio necesita un caso, invéntalo, como el del ejemplo. Antes de enseñarle el
    cambio y el texto, repásalos tú buscando eso, y dile que lo has hecho.
