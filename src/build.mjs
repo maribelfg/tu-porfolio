@@ -17,7 +17,7 @@ const dataSvg = (txt) => `data:image/svg+xml;base64,${Buffer.from(txt).toString(
 // La lógica, cargada igual que en la página: una sola fuente para Node y para el navegador.
 export const logica = new Function(`${rd('logica.js')}
   return { NOMBRE, REPO, PAGINA, EJEMPLO, WEB, WEB_ES, FRASE, FRASE_TARJETA, ADVIENTO, ADVIENTO_VISIBLE, ADVIENTO_DURANTE, ADVIENTO_DESPUES,
-    BUILDER_RECAP, PLATON, DIA, UTM_ORIGEN, UTM_CAMPANA, UTM_MEDIOS, conUtm, lineaAdviento };`)();
+    BUILDER_RECAP, PLATON, DIA, UTM_ORIGEN, UTM_CAMPANA, UTM_MEDIOS, TEMARIO, conUtm, enlaceTemario, lineaAdviento };`)();
 const L = logica;
 
 // El porfolio de ejemplo: va en `docs/ejemplo.html` sin tocar. El tamaño de la tarjeta sale de su propio código.

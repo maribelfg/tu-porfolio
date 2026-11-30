@@ -15,7 +15,9 @@ const sinAmp = (u) => u.replace(/&amp;/g, '&');
 function revisar(url, medios, donde) {
   const u = new URL(url);
   assert.equal(u.origin, L.WEB, `${donde}: la web, con https y www: ${url}`);
-  assert.ok(/^\/(es|adviento)$/.test(u.pathname), `${donde}: la web a secas acaba en inglés; usa /es o /adviento: ${url}`);
+  // La única excepción: el temario del curso, en «Proponer una mejora» de AGENTS.md
+  const temario = donde === 'AGENTS.md' && url === L.enlaceTemario('asistente');
+  assert.ok(temario || /^\/(es|adviento)$/.test(u.pathname), `${donde}: la web a secas acaba en inglés; usa /es o /adviento: ${url}`);
   assert.equal(u.searchParams.get('utm_source'), L.UTM_ORIGEN, `${donde}: falta utm_source en ${url}`);
   assert.equal(u.searchParams.get('utm_campaign'), L.UTM_CAMPANA, `${donde}: falta utm_campaign en ${url}`);
   assert.ok(medios.includes(u.searchParams.get('utm_medium')), `${donde}: utm_medium tiene que ser ${medios.join(' o ')} en ${url}`);
@@ -31,6 +33,8 @@ test('conUtm añade las tres etiquetas, solo a /es y a /adviento, y solo con un 
   assert.throws(() => L.conUtm(L.WEB_ES, 'correo'), /Medio desconocido/);
   assert.throws(() => L.conUtm(L.WEB, 'readme'), /no con/, 'la raíz acaba en la versión en inglés');
   assert.equal(L.WEB_ES, 'https://www.cardanschool.com/es');
+  assert.equal(L.enlaceTemario('asistente'), 'https://www.cardanschool.com/es/full-path-landing?utm_source=tu-porfolio&utm_medium=asistente&utm_campaign=adviento-2026#temario');
+  assert.equal(rd('AGENTS.md').split(`(${L.enlaceTemario('asistente')})`).length - 1, 1, 'AGENTS.md enlaza el temario una vez');
 });
 
 test('en el README, en AGENTS.md y en SECURITY.md, cada enlace a la web lleva su etiqueta', () => {
