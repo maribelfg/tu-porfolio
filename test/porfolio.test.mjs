@@ -5,12 +5,15 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { logica as L } from '../src/build.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const rd = (...p) => fs.readFileSync(path.join(root, ...p), 'utf8').replace(/\r\n/g, '\n');
 const html = rd('ejemplo', 'porfolio.html');
 const script = html.slice(html.indexOf('<script>') + 8, html.lastIndexOf('</script>'));
-const PIE = 'Hecho con Tu porfolio · Cardan School · <a href="https://www.cardanschool.com/es">www.cardanschool.com</a>';
+// El enlace del pie dice que la visita llega desde un porfolio (test/utm.test.mjs); en el HTML, con `&amp;`.
+const ENLACE_PIE = L.conUtm(L.WEB_ES, 'porfolio');
+const PIE = `Hecho con Tu porfolio · Cardan School · <a href="${ENLACE_PIE.replace(/&/g, '&amp;')}">www.cardanschool.com</a>`;
 const datos = () => { const i = script.indexOf('const PORFOLIO = {'), j = script.indexOf('\n};', i) + 3; return new Function(`${script.slice(i, j)}\nreturn PORFOLIO;`)(); };
 
 test('un solo archivo que no carga nada', () => {
@@ -22,8 +25,8 @@ test('un solo archivo que no carga nada', () => {
 });
 
 test('los únicos enlaces son el del pie y los de la persona (en el ejemplo, una dirección de muestra)', () => {
-  const urls = [...new Set(html.match(/https?:\/\/[^\s"'<>)`]+/g) || [])].filter((u) => !u.startsWith('https://github.com/tu-usuario'));
-  assert.deepEqual(urls.sort(), ['https://example.com/', 'https://www.cardanschool.com/es'].sort());
+  const urls = [...new Set(html.match(/https?:\/\/[^\s"'<>)`]+/g) || [])].filter((u) => !u.startsWith('https://github.com/tu-usuario')).map((u) => u.replace(/&amp;/g, '&'));
+  assert.deepEqual(urls.sort(), ['https://example.com/', ENLACE_PIE].sort());
   assert.ok(html.includes(PIE), 'el pie de la página, tal cual');
   assert.ok(script.includes("'Hecho con Tu porfolio · Cardan School · www.cardanschool.com'"), 'el pie de la tarjeta, tal cual');
 });
