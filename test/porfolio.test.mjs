@@ -49,3 +49,14 @@ test('los enlaces que pinta la página se filtran: solo http(s)', () => {
   assert.match(script, /const seguro = \(u\) => \/\^https\?:\\\/\\\/\/i\.test/);
   for (const uso of script.match(/\.href = [^;]+/g)) assert.match(uso, /\.href = (e\.url|p\.enlace|URL\.createObjectURL)/, `href sin filtrar: ${uso}`);
 });
+
+// Una cifra de Builder Recap no se parte a media palabra («Orquest / ando»): su letra se ajusta a la casilla según
+// cuántas letras tiene. Que de verdad cabe a cada ancho se comprobó en Chromium (ver el CLAUDE.md del repo).
+test('las cifras de Builder Recap ajustan su letra a la casilla y no ensanchan la página', () => {
+  const css = html.slice(html.indexOf('<style>'), html.indexOf('</style>'));
+  assert.match(css, /\.cifra \{[^}]*container-type: inline-size/, 'cada casilla es un contenedor');
+  assert.match(css, /\.cifra b \{[^}]*font-size: clamp\(14px, calc\(100cqi \/ \(var\(--letras, 6\) \* [\d.]+\)\), clamp\(24px, 6vw, 32px\)\)/, 'la letra baja según las letras y el ancho');
+  assert.match(css, /\.cifra b \{[^}]*overflow-wrap: anywhere/, 'y, si nada de eso vale, no ensancha la página (arreglo del móvil)');
+  assert.match(css, /\.cifras \{[^}]*minmax\(min\(100%, 150px\), 1fr\)/, 'la rejilla del arreglo del móvil, igual');
+  assert.ok(script.includes("b.style.setProperty('--letras', texto.length)"), 'el script dice cuántas letras tiene cada cifra');
+});
