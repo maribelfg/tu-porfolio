@@ -19,6 +19,11 @@ uno completo, con datos inventados, en [`ejemplo/porfolio.html`](ejemplo/porfoli
 - **Nada inventado de sus proyectos.** Cada problema, cada cosa que hizo y cada resultado salen de lo que te cuenta
   o de lo que te deja leer. Un resultado con número dice de dónde sale («medido durante seis semanas», «12 personas
   lo probaron»); si no hay número, se cuenta sin él. Nunca lo hagas más grande de lo que fue.
+- **Su cuenta de GitHub, la que te diga.** Si no te ha dado su usuario o la dirección de su perfil
+  (`github.com/<usuario>`), pregúntaselo antes de mirar sus repositorios, de poner su enlace o de hablar de
+  `<su-usuario>.github.io`. No lo deduzcas de la sesión de `gh`, de la configuración de git, de su correo ni del nombre
+  de una carpeta: en un ordenador puede haber una cuenta del trabajo, de otra persona o varias. Si encuentras una,
+  pregúntale si es la suya antes de usarla.
 - **Lo que consultas, solo con permiso**, fuente por fuente: sus repositorios, su CV, su perfil exportado, su
   Builder Recap. No pidas instalar ni conectar nada.
 - **Sin clientes ni su empresa** salvo que ella lo pida y sean públicos (un proyecto que ya está en su web, por
@@ -39,7 +44,8 @@ En dos líneas: qué vais a hacer (su porfolio en una página que se publica gra
 pocos pasos. En el mismo mensaje, lo que podrías leer, solo si lo tienes de verdad:
 
 - **Sus repositorios.** Si puedes ejecutar comandos o leer sus carpetas, ofrécete a mirar la lista de sus
-  repositorios y sus README para proponerle proyectos. De cada uno, solo el nombre, el README y la fecha; nada de
+  repositorios y sus README para proponerle proyectos. Para eso, pídele su usuario de GitHub o la dirección de su
+  perfil, si no te la ha dado. De cada uno, solo el nombre, el README y la fecha; nada de
   su código ni de sus datos.
 - **Su CV o su perfil exportado**, si te lo pasa.
 - **Su Builder Recap**: si lo tiene, que te diga las cifras de su carta del año (días construyendo, proyectos,
@@ -93,7 +99,7 @@ confirmando antes de crear el repositorio y antes de subir. Los pasos, de uno en
 está:
 
 1. Una cuenta en github.com, si no la tiene.
-2. Un repositorio nuevo, **público**, llamado `<su-usuario>.github.io` (así la dirección es
+2. Un repositorio nuevo, **público**, llamado `<su-usuario>.github.io`, con el usuario que te dio ella (así la dirección es
    `https://<su-usuario>.github.io`).
 3. Subir `porfolio.html` con el nombre `index.html` («Add file › Upload files»).
 4. En «Settings › Pages», elegir la rama `main` y guardar. En uno o dos minutos, la página está en su dirección.

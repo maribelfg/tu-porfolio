@@ -77,3 +77,13 @@ test('el aspecto: tres plantillas, cinco paletas y tres letras, las mismas en el
 test('el aspecto se aplica con una lista cerrada: lo que no está en ella se queda en la primera opción', () => {
   assert.match(script, /dataset\[k\] = opciones\.includes\(v\) \? v : opciones\[0\]/);
 });
+
+test('su cuenta de GitHub la dice ella: si no la ha dado, se pregunta y no se deduce de la sesión ni de git', () => {
+  const a = fs.readFileSync(path.join(root, 'AGENTS.md'), 'utf8').replace(/\s+/g, ' ');
+  for (const t of ['Su cuenta de GitHub, la que te diga.', 'pregúntaselo antes de mirar sus repositorios',
+    'No lo deduzcas de la sesión de `gh`, de la configuración de git, de su correo ni del nombre de una carpeta',
+    'pregúntale si es la suya antes de usarla', 'pídele su usuario de GitHub o la dirección de su perfil',
+    'con el usuario que te dio ella'])
+    assert.ok(a.includes(t), `falta «${t}»`);
+  assert.ok(a.indexOf('Su cuenta de GitHub, la que te diga.') < a.indexOf('## 2. El porfolio'), 'va en «Lo que vale siempre»');
+});
