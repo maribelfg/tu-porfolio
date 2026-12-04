@@ -12,7 +12,7 @@ const rd = (...p) => fs.readFileSync(path.join(root, ...p), 'utf8').replace(/\r\
 const f = (iso) => { const [a, m, d] = iso.split('-').map(Number); return { a, m, d }; };
 // Ancho y alto de un PNG: están en la cabecera IHDR, sin decodificar nada.
 const medidas = (...p) => { const b = fs.readFileSync(path.join(root, ...p)); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };
-const DIA = 6;
+const DIA = 11;
 
 test('docs/llms.txt está al día (si falla: npm run build) y cuenta qué es, las frases y qué se cuida', () => {
   const txt = rd('docs', 'llms.txt');

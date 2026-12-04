@@ -20,7 +20,7 @@ Para pedírselo a un asistente basta con una frase: «Haz mi porfolio siguiendo 
 - Antes de publicar, el asistente enseña la lista de todo lo que va a salir en la página. Lo publica la persona, paso a paso, en un repositorio público `<su-usuario>.github.io`; el asistente solo si se lo pide, confirmando antes de crear el repositorio y antes de subir.
 - La tarjeta de builder mide 1080 × 1350 px: nombre, frase, lo que busca y un código QR (hasta 213 caracteres) a su página. El QR lo genera el propio archivo, sin internet.
 - Lo que escribe la persona se pinta como texto, nunca como HTML; los enlaces, solo http o https. No hay nada que instalar.
-- Tu porfolio es el día 6 del calendario de adviento 2026 de Cardan School, que publica una herramienta nueva cada día del 1 al 25 de diciembre de 2026: [www.cardanschool.com/adviento](https://www.cardanschool.com/adviento).
+- Tu porfolio es el día 11 del calendario de adviento 2026 de Cardan School, que publica una herramienta nueva cada día del 1 al 25 de diciembre de 2026: [www.cardanschool.com/adviento](https://www.cardanschool.com/adviento).
 - Licencia: MIT (github.com/CardanSchool/tu-porfolio). Las tipografías de la página (Inter, Source Serif 4 y Space Mono) tienen la suya, SIL Open Font License 1.1.
 
 ## Preguntas frecuentes
@@ -65,7 +65,7 @@ Tu porfolio is an open-source (MIT) tool by Cardan School that helps you build, 
 
 - [Builder Recap](https://github.com/CardanSchool/builder-recap): tu año construyendo con IA, en tarjetas para compartir. Sus cifras del año pueden ir en el porfolio, con su origen.
 - [Platón](https://github.com/CardanSchool/platon): tu prioridad del trimestre, revisada cada viernes con tu asistente de IA.
-- [Calendario de adviento de Cardan School](https://www.cardanschool.com/adviento): cada día, una herramienta nueva en www.cardanschool.com/adviento. Tu porfolio es el día 6.
+- [Calendario de adviento de Cardan School](https://www.cardanschool.com/adviento): cada día, una herramienta nueva en www.cardanschool.com/adviento. Tu porfolio es el día 11.
 
 ## Quién lo hace
 

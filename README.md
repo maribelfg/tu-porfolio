@@ -144,5 +144,5 @@ Las tipografías de la página (Inter, Source Serif 4 y Space Mono) tienen la su
   compartir.
 - [Platón](https://github.com/CardanSchool/platon): tu prioridad del trimestre, revisada cada viernes con tu
   asistente de IA.
-- El calendario de adviento de Cardan School: Tu porfolio es el día 6. Cada día, una herramienta nueva en
+- El calendario de adviento de Cardan School: Tu porfolio es el día 11. Cada día, una herramienta nueva en
   [www.cardanschool.com/adviento](https://www.cardanschool.com/adviento?utm_source=tu-porfolio&utm_medium=readme&utm_campaign=adviento-2026).

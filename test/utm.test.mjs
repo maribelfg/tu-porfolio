@@ -34,7 +34,7 @@ test('conUtm añade las tres etiquetas, solo a /es y a /adviento, y solo con un 
   assert.throws(() => L.conUtm(L.WEB, 'readme'), /no con/, 'la raíz acaba en la versión en inglés');
   assert.equal(L.WEB_ES, 'https://www.cardanschool.com/es');
   assert.equal(L.enlaceTemario('asistente'), 'https://www.cardanschool.com/es/full-path-landing?utm_source=tu-porfolio&utm_medium=asistente&utm_campaign=adviento-2026#temario');
-  assert.equal(rd('AGENTS.md').split(`(${L.enlaceTemario('asistente')})`).length - 1, 1, 'AGENTS.md enlaza el temario una vez');
+  assert.equal(rd('AGENTS.md').split(`(${L.enlaceTemario('asistente')})`).length - 1, 2, 'AGENTS.md enlaza el temario dos veces: al final del porfolio y en «Proponer una mejora»');
 });
 
 test('en el README, en AGENTS.md y en SECURITY.md, cada enlace a la web lleva su etiqueta', () => {
@@ -45,7 +45,7 @@ test('en el README, en AGENTS.md y en SECURITY.md, cada enlace a la web lleva su
   const a = rd('AGENTS.md');
   assert.equal(a.split(`[${L.ADVIENTO_VISIBLE}](${L.conUtm(L.ADVIENTO, 'asistente')})`).length - 1, 2, 'la línea del último mensaje, con su enlace en las dos fechas');
   assert.equal(a.split(`\`${L.conUtm(L.WEB_ES, 'porfolio')}\``).length - 1, 1, 'el contrato dice a dónde enlaza el pie del porfolio');
-  assert.ok(a.replace(/\s+/g, ' ').includes('Escribe el enlace entero, con lo que lleva detrás de `?`'), 'y pide escribir el enlace entero');
+  assert.ok(a.replace(/\s+/g, ' ').includes('Escribe los enlaces enteros, con lo que llevan detrás de `?`'), 'y pide escribir los enlaces enteros');
 });
 
 test('en los Markdown, la dirección escrita sin https no se queda como enlace suelto: GitHub la enlazaría sin etiqueta', () => {
