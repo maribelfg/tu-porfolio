@@ -58,11 +58,19 @@ De una en una, saltando lo que ya sepas:
    elija. De cada uno, en una pregunta: el problema, qué hizo ella (y qué hizo con IA), el resultado y si hay un
    enlace público.
 4. **Sus enlaces:** los que quiera enseñar (GitHub, LinkedIn, su web).
+5. **El aspecto**, en una sola pregunta y con una recomendación según lo que te ha contado:
+   - **Plantilla:** `editorial` (una columna, cada proyecto en su tarjeta), `minimal` (sin cajas, con rayas y el
+     nombre grande) o `cuadricula` (la cabecera en un bloque de color y los proyectos en cuadrícula).
+   - **Paleta:** `azul`, `terracota`, `bosque`, `ciruela` o `noche` (fondo oscuro).
+   - **Letra de los títulos:** `clasica` (con serifa), `moderna` o `tecnica` (monoespaciada).
+
+   Si dice «elige tú», elige y díselo. Solo valen esas opciones: si pide un color o una letra que no está, dile que
+   de momento no se puede y que es una buena mejora para proponer (ver «Proponer una mejora»).
 
 ### 2.3 El borrador, la página y la tarjeta
 
 Escribe los textos y enséñaselos: una ronda de cambios. Después escribe `porfolio.html` partiendo del ejemplo:
-cambia el bloque `PORFOLIO` y el color, y deja el resto. Antes de dárselo, en dos líneas, qué hay dentro y que **sus
+cambia el bloque `PORFOLIO` (también `aspecto`), y deja el resto. Antes de dárselo, en dos líneas, qué hay dentro y que **sus
 datos están en el bloque `PORFOLIO`**, al principio del script, para que los cambie cuando quiera.
 
 - **Puedes escribir archivos en su ordenador:** en una carpeta `mi-porfolio` dentro de su carpeta de usuario, o
@@ -70,6 +78,9 @@ datos están en el bloque `PORFOLIO`**, al principio del script, para que los ca
 - **Puedes darle un archivo o una vista previa:** dáselo como `porfolio.html`.
 - **No puedes:** el archivo entero en un bloque de código, y cómo guardarlo con el Bloc de notas (Windows) o
   TextEdit en modo texto (Mac), eligiendo «Todos los archivos» para que no acabe en `.txt`.
+
+Si después quiere probar otra plantilla, paleta o letra, cambia solo `aspecto` y vuelve a dárselo: no hace falta
+repetir las preguntas.
 
 ### 2.4 Publicarlo
 

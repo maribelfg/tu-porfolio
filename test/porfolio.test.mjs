@@ -60,3 +60,20 @@ test('las cifras de Builder Recap ajustan su letra a la casilla y no ensanchan l
   assert.match(css, /\.cifras \{[^}]*minmax\(min\(100%, 150px\), 1fr\)/, 'la rejilla del arreglo del móvil, igual');
   assert.ok(script.includes("b.style.setProperty('--letras', texto.length)"), 'el script dice cuántas letras tiene cada cifra');
 });
+
+test('el aspecto: tres plantillas, cinco paletas y tres letras, las mismas en el archivo y en AGENTS.md', () => {
+  const p = datos();
+  assert.deepEqual(Object.keys(p.aspecto), ['plantilla', 'paleta', 'letra']);
+  const m = /const ASPECTO = (\{[^\n]+\});/.exec(script);
+  assert.ok(m, 'falta la lista ASPECTO');
+  const A = new Function(`return ${m[1]}`)();
+  assert.deepEqual(A, { plantilla: ['editorial', 'minimal', 'cuadricula'], paleta: ['azul', 'terracota', 'bosque', 'ciruela', 'noche'], letra: ['clasica', 'moderna', 'tecnica'] });
+  for (const [k, v] of Object.entries(p.aspecto)) assert.ok(A[k].includes(v), `${k}: ${v}`);
+  const agentes = fs.readFileSync(path.join(root, 'AGENTS.md'), 'utf8');
+  for (const lista of Object.values(A)) for (const o of lista) assert.ok(agentes.includes(`\`${o}\``), `AGENTS.md no nombra ${o}`);
+  for (const lista of Object.values(A)) for (const o of lista.slice(1)) assert.ok(html.includes(`="${o}"]`), `el CSS no tiene ${o}`);
+});
+
+test('el aspecto se aplica con una lista cerrada: lo que no está en ella se queda en la primera opción', () => {
+  assert.match(script, /dataset\[k\] = opciones\.includes\(v\) \? v : opciones\[0\]/);
+});
