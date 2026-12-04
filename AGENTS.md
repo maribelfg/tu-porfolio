@@ -19,6 +19,11 @@ uno completo, con datos inventados, en [`ejemplo/porfolio.html`](ejemplo/porfoli
 - **Nada inventado de sus proyectos.** Cada problema, cada cosa que hizo y cada resultado salen de lo que te cuenta
   o de lo que te deja leer. Un resultado con número dice de dónde sale («medido durante seis semanas», «12 personas
   lo probaron»); si no hay número, se cuenta sin él. Nunca lo hagas más grande de lo que fue.
+- **Su cuenta de GitHub, la que te diga.** Si no te ha dado su usuario o la dirección de su perfil
+  (`github.com/<usuario>`), pregúntaselo antes de mirar sus repositorios, de poner su enlace o de hablar de
+  `<su-usuario>.github.io`. No lo deduzcas de la sesión de `gh`, de la configuración de git, de su correo ni del nombre
+  de una carpeta: en un ordenador puede haber una cuenta del trabajo, de otra persona o varias. Si encuentras una,
+  pregúntale si es la suya antes de usarla.
 - **Lo que consultas, solo con permiso**, fuente por fuente: sus repositorios, su CV, su perfil exportado, su
   Builder Recap. No pidas instalar ni conectar nada.
 - **Sin clientes ni su empresa** salvo que ella lo pida y sean públicos (un proyecto que ya está en su web, por
@@ -39,7 +44,8 @@ En dos líneas: qué vais a hacer (su porfolio en una página que se publica gra
 pocos pasos. En el mismo mensaje, lo que podrías leer, solo si lo tienes de verdad:
 
 - **Sus repositorios.** Si puedes ejecutar comandos o leer sus carpetas, ofrécete a mirar la lista de sus
-  repositorios y sus README para proponerle proyectos. De cada uno, solo el nombre, el README y la fecha; nada de
+  repositorios y sus README para proponerle proyectos. Para eso, pídele su usuario de GitHub o la dirección de su
+  perfil, si no te la ha dado. De cada uno, solo el nombre, el README y la fecha; nada de
   su código ni de sus datos.
 - **Su CV o su perfil exportado**, si te lo pasa.
 - **Su Builder Recap**: si lo tiene, que te diga las cifras de su carta del año (días construyendo, proyectos,
@@ -58,11 +64,19 @@ De una en una, saltando lo que ya sepas:
    elija. De cada uno, en una pregunta: el problema, qué hizo ella (y qué hizo con IA), el resultado y si hay un
    enlace público.
 4. **Sus enlaces:** los que quiera enseñar (GitHub, LinkedIn, su web).
+5. **El aspecto**, en una sola pregunta y con una recomendación según lo que te ha contado:
+   - **Plantilla:** `editorial` (una columna, cada proyecto en su tarjeta), `minimal` (sin cajas, con rayas y el
+     nombre grande) o `cuadricula` (la cabecera en un bloque de color y los proyectos en cuadrícula).
+   - **Paleta:** `azul`, `terracota`, `bosque`, `ciruela` o `noche` (fondo oscuro).
+   - **Letra de los títulos:** `clasica` (con serifa), `moderna` o `tecnica` (monoespaciada).
+
+   Si dice «elige tú», elige y díselo. Solo valen esas opciones: si pide un color o una letra que no está, dile que
+   de momento no se puede y que es una buena mejora para proponer (ver «Proponer una mejora»).
 
 ### 2.3 El borrador, la página y la tarjeta
 
 Escribe los textos y enséñaselos: una ronda de cambios. Después escribe `porfolio.html` partiendo del ejemplo:
-cambia el bloque `PORFOLIO` y el color, y deja el resto. Antes de dárselo, en dos líneas, qué hay dentro y que **sus
+cambia el bloque `PORFOLIO` (también `aspecto`), y deja el resto. Antes de dárselo, en dos líneas, qué hay dentro y que **sus
 datos están en el bloque `PORFOLIO`**, al principio del script, para que los cambie cuando quiera.
 
 - **Puedes escribir archivos en su ordenador:** en una carpeta `mi-porfolio` dentro de su carpeta de usuario, o
@@ -70,6 +84,9 @@ datos están en el bloque `PORFOLIO`**, al principio del script, para que los ca
 - **Puedes darle un archivo o una vista previa:** dáselo como `porfolio.html`.
 - **No puedes:** el archivo entero en un bloque de código, y cómo guardarlo con el Bloc de notas (Windows) o
   TextEdit en modo texto (Mac), eligiendo «Todos los archivos» para que no acabe en `.txt`.
+
+Si después quiere probar otra plantilla, paleta o letra, cambia solo `aspecto` y vuelve a dárselo: no hace falta
+repetir las preguntas.
 
 ### 2.4 Publicarlo
 
@@ -82,7 +99,7 @@ confirmando antes de crear el repositorio y antes de subir. Los pasos, de uno en
 está:
 
 1. Una cuenta en github.com, si no la tiene.
-2. Un repositorio nuevo, **público**, llamado `<su-usuario>.github.io` (así la dirección es
+2. Un repositorio nuevo, **público**, llamado `<su-usuario>.github.io`, con el usuario que te dio ella (así la dirección es
    `https://<su-usuario>.github.io`).
 3. Subir `porfolio.html` con el nombre `index.html` («Add file › Upload files»).
 4. En «Settings › Pages», elegir la rama `main` y guardar. En uno o dos minutos, la página está en su dirección.

@@ -30,7 +30,9 @@ Tu asistente lee este repo y sigue [`AGENTS.md`](AGENTS.md):
 
 1. **Lo que puede leer**, solo si le dejas, fuente por fuente: tus repositorios (solo el nombre, el README y la
    fecha), tu CV o tu Builder Recap.
-2. **Unas preguntas, de una en una:** cómo quieres aparecer, qué buscas en 2027, tus proyectos y tus enlaces.
+2. **Unas preguntas, de una en una:** cómo quieres aparecer, qué buscas en 2027, tus proyectos, tus enlaces y el
+   aspecto: tres plantillas (editorial, minimal y cuadrícula), cinco paletas (una con fondo oscuro) y tres letras
+   para los títulos.
 3. **Te enseña los textos**, los ajustáis y escribe `porfolio.html`.
 4. **Antes de publicar, la lista** de todo lo que va a salir en la página, para que confirmes que puede ser público.
 5. **Lo publicas tú** en GitHub Pages, guiada paso a paso.
@@ -64,7 +66,8 @@ porfolio siguiendo github.com/CardanSchool/tu-porfolio». Si puede escribir arch
 
 **¿Qué me pregunta?**
 Pocas cosas, de una en una: cómo quieres aparecer (tu nombre y una frase de quién eres; si no la tienes, te propone
-tres a partir de tus proyectos), qué buscas en 2027, tus proyectos (entre dos y seis) y tus enlaces. Antes, si le
+tres a partir de tus proyectos), qué buscas en 2027, tus proyectos (entre dos y seis), tus enlaces y el aspecto (plantilla, paleta y letra; si
+prefieres, elige por ti). Antes, si le
 dejas, puede leer tus repositorios (solo el nombre, el README y la fecha), tu CV o tu Builder Recap, fuente por
 fuente.
 

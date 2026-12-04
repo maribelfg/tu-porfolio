@@ -6,21 +6,29 @@
 <title>Noa Prieto · Porfolio</title>
 <meta name="description" content="Lo que he construido con IA y lo que busco en 2027.">
 <style>
-  /* El aspecto: cambia estos colores y la página entera cambia con ellos. */
-  :root { --fondo: #F7F5F1; --tinta: #1A1714; --suave: #6B6560; --tarjeta: #FFFFFF; --raya: #E2DCD3; --color: #2B4C7E; }
+  /* El aspecto sale del bloque PORFOLIO (aspecto: plantilla, paleta y letra). Aquí, lo que cambia cada opción. */
+  :root { --fondo: #F7F5F1; --tinta: #1A1714; --suave: #6B6560; --tarjeta: #FFFFFF; --raya: #E2DCD3; --color: #2B4C7E; --sobre: #FFFFFF;
+    --titulos: Georgia, "Times New Roman", serif; --texto: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  [data-paleta="terracota"] { --color: #A8482A; }
+  [data-paleta="bosque"] { --color: #3D6647; }
+  [data-paleta="ciruela"] { --color: #6B3E75; }
+  [data-paleta="noche"] { --fondo: #17191E; --tinta: #F2EFEA; --suave: #A9A39B; --tarjeta: #21242A; --raya: #343841; --color: #E9A23B; --sobre: #17191E; }
+  [data-letra="moderna"] { --titulos: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  [data-letra="tecnica"] { --titulos: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+  [data-letra="tecnica"] h1, [data-letra="tecnica"] h2, [data-letra="moderna"] h1 { letter-spacing: -.02em; }
   * { box-sizing: border-box; }
-  body { margin: 0; background: var(--fondo); color: var(--tinta); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  body { margin: 0; background: var(--fondo); color: var(--tinta); font: 17px/1.6 var(--texto); }
   main, footer { max-width: 760px; margin: 0 auto; padding: 0 16px; }
   header { padding: 56px 0 32px; }
-  h1 { font: 700 clamp(34px, 7vw, 52px)/1.05 Georgia, serif; margin: 0 0 12px; }
+  h1 { font: 700 clamp(34px, 7vw, 52px)/1.05 var(--titulos); margin: 0 0 12px; }
   .titular { font-size: 21px; margin: 0 0 20px; }
   .busco { border-left: 4px solid var(--color); padding: 4px 0 4px 16px; margin: 0 0 20px; }
   .busco strong { display: block; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--suave); }
   .enlaces { display: flex; flex-wrap: wrap; gap: 8px 20px; padding: 0; margin: 0; list-style: none; }
   a { color: var(--color); text-underline-offset: 3px; }
-  h2 { font: 700 26px/1.2 Georgia, serif; margin: 40px 0 16px; }
+  h2 { font: 700 26px/1.2 var(--titulos); margin: 40px 0 16px; }
   .proyecto { background: var(--tarjeta); border: 1px solid var(--raya); border-radius: 6px; padding: 22px; margin: 0 0 16px; }
-  .proyecto h3 { font: 700 21px/1.3 Georgia, serif; margin: 0 0 4px; }
+  .proyecto h3 { font: 700 21px/1.3 var(--titulos); margin: 0 0 4px; }
   .anio { color: var(--suave); font-size: 14px; margin: 0 0 12px; }
   .proyecto dl { margin: 0; display: grid; grid-template-columns: 9em 1fr; gap: 6px 16px; }
   .proyecto dt { color: var(--suave); font-size: 14px; letter-spacing: .04em; padding-top: 2px; }
@@ -29,15 +37,31 @@
   .cifra { min-width: 0; container-type: inline-size; background: var(--tarjeta); border: 1px solid var(--raya); border-radius: 6px; padding: 16px; }
   /* La cifra cabe entera en su casilla: la letra baja según sus letras (--letras) y el ancho de la casilla (cqi). Si el
      navegador no entiende cqi, se queda el tamaño de la primera línea, y overflow-wrap evita que ensanche la página. */
-  .cifra b { display: block; font: 700 clamp(24px, 6vw, 32px)/1.1 Georgia, serif; font-size: clamp(14px, calc(100cqi / (var(--letras, 6) * 0.62)), clamp(24px, 6vw, 32px)); color: var(--color); overflow-wrap: anywhere; }
+  .cifra b { display: block; font: 700 clamp(24px, 6vw, 32px)/1.1 var(--titulos); font-size: clamp(14px, calc(100cqi / (var(--letras, 6) * 0.62)), clamp(24px, 6vw, 32px)); color: var(--color); overflow-wrap: anywhere; }
   .nota { color: var(--suave); font-size: 14px; }
   .tarjeta-bloque { margin: 40px 0; }
-  button { font: 700 15px/1 system-ui, sans-serif; padding: 14px 20px; border: 0; border-radius: 6px; background: var(--color); color: white; cursor: pointer; }
+  button { font: 700 15px/1 system-ui, sans-serif; padding: 14px 20px; border: 0; border-radius: 6px; background: var(--color); color: var(--sobre); cursor: pointer; }
   button:focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px; }
   canvas { display: none; }
   footer { border-top: 1px solid var(--raya); padding-top: 16px; padding-bottom: 40px; font-size: 13px; color: var(--suave); }
   footer a { color: inherit; }
   [hidden] { display: none !important; }
+  /* Plantilla «minimal»: sin cajas, con rayas, y el nombre más grande. */
+  [data-plantilla="minimal"] .proyecto { background: none; border: 0; border-top: 1px solid var(--raya); border-radius: 0; padding: 24px 0 8px; margin: 0; }
+  [data-plantilla="minimal"] .cifra { background: none; border: 0; border-top: 2px solid var(--color); border-radius: 0; padding: 12px 0; }
+  [data-plantilla="minimal"] h1 { font-size: clamp(40px, 9vw, 68px); }
+  [data-plantilla="minimal"] .busco { border-left: 0; padding-left: 0; }
+  [data-plantilla="minimal"] .busco strong { color: var(--color); }
+  /* Plantilla «cuadricula»: cabecera en un bloque de color y los proyectos en cuadrícula. */
+  [data-plantilla="cuadricula"] main, [data-plantilla="cuadricula"] footer { max-width: 1040px; }
+  [data-plantilla="cuadricula"] header { background: var(--color); color: var(--sobre); padding: 40px 28px; border-radius: 10px; margin-top: 24px; }
+  [data-plantilla="cuadricula"] header a { color: inherit; }
+  [data-plantilla="cuadricula"] .busco { border-color: currentColor; }
+  [data-plantilla="cuadricula"] .busco strong { color: inherit; opacity: .8; }
+  [data-plantilla="cuadricula"] #proyectos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+  [data-plantilla="cuadricula"] .proyecto { margin: 0; border-radius: 10px; }
+  [data-plantilla="cuadricula"] .proyecto dl { grid-template-columns: 1fr; gap: 2px; }
+  [data-plantilla="cuadricula"] .proyecto dd { margin-bottom: 8px; }
   @media (max-width: 560px) { .proyecto dl { grid-template-columns: 1fr; gap: 2px; } .proyecto dd { margin-bottom: 8px; } }
 </style>
 </head>
@@ -102,6 +126,9 @@ const PORFOLIO = {
   ],
   // Si tienes tu Builder Recap, pon aquí las cifras de tu carta del año. Si no, déjalo en null.
   recap: { dias: 142, proyectos: 9, commits: 1240, nivel: 'Orquestando' },
+  // El aspecto. plantilla: 'editorial', 'minimal' o 'cuadricula'. paleta: 'azul', 'terracota', 'bosque', 'ciruela'
+  // o 'noche' (fondo oscuro). letra: 'clasica' (títulos con serifa), 'moderna' o 'tecnica' (títulos monoespaciados).
+  aspecto: { plantilla: 'editorial', paleta: 'azul', letra: 'clasica' },
 };
 // ---------------------------------------------------------------------------------------------------------
 
@@ -223,6 +250,12 @@ const $ = (id) => document.getElementById(id);
 const crear = (etiqueta, texto) => { const e = document.createElement(etiqueta); if (texto !== undefined) e.textContent = texto; return e; };
 const seguro = (u) => /^https?:\/\//i.test(u || '') ? u : '';
 
+// El aspecto: solo valen las opciones de la lista; cualquier otra cosa se queda en la primera.
+const ASPECTO = { plantilla: ['editorial', 'minimal', 'cuadricula'], paleta: ['azul', 'terracota', 'bosque', 'ciruela', 'noche'], letra: ['clasica', 'moderna', 'tecnica'] };
+for (const [k, opciones] of Object.entries(ASPECTO)) {
+  const v = (PORFOLIO.aspecto || {})[k];
+  document.documentElement.dataset[k] = opciones.includes(v) ? v : opciones[0];
+}
 document.title = `${PORFOLIO.nombre} · Porfolio`;
 $('nombre').textContent = PORFOLIO.nombre;
 $('titular').textContent = PORFOLIO.titular;
@@ -268,11 +301,13 @@ function partir(g, texto, ancho) {
   return lineas;
 }
 function dibujarTarjeta(cv) {
-  const g = cv.getContext('2d'), W = 1080, H = 1350, M = 90, color = getComputedStyle(document.documentElement).getPropertyValue('--color').trim() || '#2B4C7E';
+  const css = getComputedStyle(document.documentElement), g = cv.getContext('2d'), W = 1080, H = 1350, M = 90;
+  const color = document.documentElement.dataset.paleta === 'noche' ? '#B8731A' : css.getPropertyValue('--color').trim() || '#2B4C7E';
+  const titulos = css.getPropertyValue('--titulos').trim() || 'Georgia, serif';
   g.fillStyle = '#F7F5F1'; g.fillRect(0, 0, W, H);
   g.fillStyle = color; g.fillRect(0, 0, W, 16);
   g.fillStyle = '#6B6560'; g.font = '600 26px system-ui, sans-serif'; g.fillText('TARJETA DE BUILDER', M, 120);
-  g.fillStyle = '#1A1714'; g.font = '700 84px Georgia, serif';
+  g.fillStyle = '#1A1714'; g.font = `700 84px ${titulos}`;
   let y = 230; for (const l of partir(g, PORFOLIO.nombre, W - 2 * M).slice(0, 2)) { g.fillText(l, M, y); y += 92; }
   g.font = '400 40px system-ui, sans-serif';
   y += 10; for (const l of partir(g, PORFOLIO.titular, W - 2 * M).slice(0, 3)) { g.fillText(l, M, y); y += 54; }

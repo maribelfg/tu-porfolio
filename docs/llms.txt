@@ -35,7 +35,7 @@ Con el que ya uses: Claude, ChatGPT, Gemini o un agente que trabaje en tu ordena
 
 ### ¿Qué me pregunta?
 
-Pocas cosas, de una en una: cómo quieres aparecer (tu nombre y una frase de quién eres; si no la tienes, te propone tres a partir de tus proyectos), qué buscas en 2027, tus proyectos (entre dos y seis) y tus enlaces. Antes, si le dejas, puede leer tus repositorios (solo el nombre, el README y la fecha), tu CV o tu Builder Recap, fuente por fuente.
+Pocas cosas, de una en una: cómo quieres aparecer (tu nombre y una frase de quién eres; si no la tienes, te propone tres a partir de tus proyectos), qué buscas en 2027, tus proyectos (entre dos y seis), tus enlaces y el aspecto (plantilla, paleta y letra; si prefieres, elige por ti). Antes, si le dejas, puede leer tus repositorios (solo el nombre, el README y la fecha), tu CV o tu Builder Recap, fuente por fuente.
 
 ### ¿Y si solo quiero la tarjeta?
 
